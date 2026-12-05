@@ -15,11 +15,11 @@ inputs:
     description: Authentication standalone REST image reference.
   json_keys_database_image:
     required: false
-    default: ghcr.io/a-novel/service-json-keys/database:v2.18.0@sha256:f995fbc71e3eddfe7e247b7aa393198c0c7c75da5e4e77df2d30125e8fa0dd07
+    default: ghcr.io/a-novel/service-json-keys/database:v2.19.0@sha256:bfd3593b5a6ae50e6451bc0a376fd5e1fec76ca0777146acc1454de0f787d4a4
     description: JSON keys database image reference.
   json_keys_grpc_image:
     required: false
-    default: ghcr.io/a-novel/service-json-keys/standalone-grpc:v2.18.0@sha256:c7c4b939de8239043673ebcd8bfa8f9f62c327dda875bfcde23d6b40927686a2
+    default: ghcr.io/a-novel/service-json-keys/standalone-grpc:v2.19.0@sha256:0d5bee828e604888551939e84024831c571ee2914b370728a8ce394623eb1b50
     description: JSON keys gRPC image reference.
   service_token_issuer_image:
     required: false
