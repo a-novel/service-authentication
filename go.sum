@@ -2,8 +2,8 @@ github.com/a-novel-kit/golib v0.68.0 h1:k+06+5z6FsefjMsQyf02sfomcXWn1NG587CDpgbM
 github.com/a-novel-kit/golib v0.68.0/go.mod h1:Xu9xuiNUS5Wf2qi0YFWUNZSSnDlfMg7GJbIQ1OOuOck=
 github.com/a-novel-kit/jwt/v2 v2.8.0 h1:6vIg2bJHDWMUr3W1kKl20hY69Z8sIVgs5YoBGgA2ykc=
 github.com/a-novel-kit/jwt/v2 v2.8.0/go.mod h1:f2i8dJYYdIxTZbT+UOy9awRSZz/YsRHgCxCbnC/coGY=
-github.com/a-novel/service-json-keys/v2 v2.19.0 h1:XYF2dgyIJKKVERnq7O/PnzOQyWraB969+HJxWnWYdYo=
-github.com/a-novel/service-json-keys/v2 v2.19.0/go.mod h1:asmitWk3SP3WIw6R6w1Ewuu/u3Sq+KAZkEKxmCRVSuI=
+github.com/a-novel/service-json-keys/v2 v2.20.0 h1:G5mE/0tORsrards8C+j/KsKmvgn9VKQW8VMFic7Osgc=
+github.com/a-novel/service-json-keys/v2 v2.20.0/go.mod h1:wD7A1BpUqnJ0cgKEug4jNcndVS1ypFn9QLuH0dlxyM8=
 github.com/alicebob/miniredis/v2 v2.41.0 h1:LnpAh9DPc7EVkpykUnub2L+yPnZF1INHaNvdCMJSmqI=
 github.com/alicebob/miniredis/v2 v2.41.0/go.mod h1:TcL7YfarKPGDAthEtl5NBeHZfeUQj6OXMm/+iu5cLMM=
 github.com/bsm/ginkgo/v2 v2.12.0 h1:Ny8MWAHyOepLGlLKYmXG4IEkioBysk6GpaRTLC8zwWs=

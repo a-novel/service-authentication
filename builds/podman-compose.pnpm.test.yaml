@@ -37,7 +37,7 @@ services:
   # ====================================================================================================================
 
   postgres-json-keys:
-    image: ghcr.io/a-novel/service-json-keys/database:v2.19.0@sha256:bfd3593b5a6ae50e6451bc0a376fd5e1fec76ca0777146acc1454de0f787d4a4
+    image: ghcr.io/a-novel/service-json-keys/database:v2.20.0@sha256:bfd3593b5a6ae50e6451bc0a376fd5e1fec76ca0777146acc1454de0f787d4a4
     networks:
       - authentication-integration-rest-test
     environment:
@@ -65,7 +65,7 @@ services:
   # ====================================================================================================================
 
   service-json-keys:
-    image: ghcr.io/a-novel/service-json-keys/standalone-grpc:v2.19.0@sha256:0d5bee828e604888551939e84024831c571ee2914b370728a8ce394623eb1b50
+    image: ghcr.io/a-novel/service-json-keys/standalone-grpc:v2.20.0@sha256:78eefec381ed787c92d4e6668268e350fcb7742cb348ecad6dccd0b5e10651ac
     depends_on:
       - postgres-json-keys
     environment:
