@@ -1,7 +1,7 @@
 # Runs the migrations, then the REST server, in one image for local development and tests. It also
 # bundles the maintenance command, which startup never runs. A production deployment runs the
 # rest.Dockerfile image after the migrations job instead.
-FROM docker.io/library/golang:1.27.4-alpine AS builder
+FROM docker.io/library/golang:1.27.5-alpine AS builder
 
 ENV CGO_ENABLED=0
 

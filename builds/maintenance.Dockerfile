@@ -1,7 +1,7 @@
 # Runs the maintenance job: one trusted, parameterized authentication operation. An operation that
 # touches persisted state requires a migrated database. A registration invitation also requires the
 # platform URL and SMTP configuration of the REST image.
-FROM docker.io/library/golang:1.27.4-alpine AS builder
+FROM docker.io/library/golang:1.27.5-alpine AS builder
 
 ENV CGO_ENABLED=0
 
