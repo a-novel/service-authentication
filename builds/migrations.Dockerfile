@@ -1,5 +1,5 @@
 # Runs the migrations job: applies pending database schema migrations.
-FROM docker.io/library/golang:1.27.4-alpine AS builder
+FROM docker.io/library/golang:1.27.5-alpine AS builder
 
 ENV CGO_ENABLED=0
 
