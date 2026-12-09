@@ -58,7 +58,7 @@ func (dao *PgCredentialsList) Exec(
 		credentialsListQuery,
 		bun.NullZero(request.Limit),
 		request.Offset,
-		// bun.List fails on a nil slice. An empty one renders as NULL, which the query reads as no filter.
+		// bun.List renders a nil or empty slice as NULL, which the query reads as no filter.
 		bun.List(lo.CoalesceSliceOrEmpty(request.Roles)),
 		bun.List(lo.CoalesceSliceOrEmpty(request.Emails)),
 	).Scan(ctx, &entities)

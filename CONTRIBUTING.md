@@ -1,6 +1,29 @@
 # Contributing to service-authentication
 
-This guide is about working on the authentication service on your machine. Read the [README](./README.md) first for what the service does. The [developer guide](https://a-novel-kit.github.io/stack/) sets up the platform, and the [taxonomy](https://github.com/a-novel/.github/blob/master/docs/taxonomy.md#inside-a-service-layers-and-contracts) explains the layers and contracts every service shares.
+Authentication owns **user identities** and their **sessions**. A client trades an email and a password for a short-lived access token and a long-lived refresh token, then renews the pair without signing in again. A caller without an account gets an anonymous access token. Registration, an email change and a password reset each need a single-use **short code**, emailed to the user.
+
+The service exposes one **public REST API**. [JSON Keys](https://github.com/a-novel/service-json-keys) signs and verifies every token over its private gRPC API, on a network the two services share. The Go client ships an auth middleware that any service mounts to verify tokens and enforce permissions locally.
+
+This guide is about working on the authentication service on your machine. The [README](./README.md) covers deploying and calling it. The [developer guide](https://a-novel-kit.github.io/stack/) sets up the platform, and [Services](https://a-novel-kit.github.io/stack/architecture/services) explains the layers and contracts every service shares.
+
+---
+
+## Shared practices
+
+The service follows the practices every A-Novel service shares. Read the page for the part you change:
+
+| You change                         | Read                                                                         |
+| ---------------------------------- | ---------------------------------------------------------------------------- |
+| Go code in any layer               | [Go services](https://a-novel-kit.github.io/stack/practices/go-services)     |
+| Go tests                           | [Go testing](https://a-novel-kit.github.io/stack/practices/go-testing)       |
+| A DAO query                        | [SQL](https://a-novel-kit.github.io/stack/practices/sql)                     |
+| A migration                        | [Migrations](https://a-novel-kit.github.io/stack/practices/migrations)       |
+| `openapi.yaml`                     | [REST API](https://a-novel-kit.github.io/stack/practices/rest-api)           |
+| `pkg/js`                           | [JavaScript client](https://a-novel-kit.github.io/stack/practices/js-client) |
+| A Dockerfile or the database image | [Containers](https://a-novel-kit.github.io/stack/practices/containers)       |
+| A compose file in `builds/`        | [Compose](https://a-novel-kit.github.io/stack/practices/compose)             |
+
+A change reaches `master` through a [pull request](https://a-novel-kit.github.io/stack/process/pull-requests).
 
 ---
 
@@ -134,7 +157,7 @@ A signed-in client holds a pair of JWTs. The [JSON Keys service](https://github.
 | Access token  | Authorizes API calls.               | 15 minutes |
 | Refresh token | Renews the pair without signing in. | 7 days     |
 
-The JSON Keys configuration sets both lifetimes. A client signs in once and sends the access token until it expires. `PATCH /v2/session` then trades both tokens for a fresh pair. The access token names the refresh token that minted it, and only that refresh token renews it.
+The JSON Keys configuration sets both lifetimes. A caller without an account gets an anonymous access token alone, which no refresh token renews. A client signs in once and sends the access token until it expires. `PATCH /v2/session` then trades both tokens for a fresh pair. The access token names the refresh token that minted it, and only that refresh token renews it.
 
 `PUT /v2/session/revoke` signs a session out. The caller's access token must belong to the same user as the refresh token. The route records the refresh token's ID in the `refresh_token_revocations` table, and a refresh then refuses that token. Access tokens the session already holds stay valid until they expire, since every service verifies them locally. A revocation row is useful until its refresh token expires, plus the verifier's clock-skew leeway. The scheduled `refresh-token-purge` maintenance operation then deletes it.
 
@@ -183,7 +206,19 @@ A short code is a single-use, time-limited secret, emailed to the user. Registra
 | `validateEmail` | Email change confirmation. | `48h` |
 | `resetPassword` | Password reset.            | `2h`  |
 
-The database stores only a hash of each code. A consumed or canceled code is soft-deleted, which keeps it for the audit trail. `DELETE /v2/short-code/update-email` cancels the code of a pending email change.
+The database stores only a hash of each code. A new code soft-deletes the pending one of the same usage and target, the account or the invited address. A consumed or canceled code is soft-deleted too, which keeps it for the audit trail. `DELETE /v2/short-code/update-email` cancels the code of a pending email change.
+
+### Email delivery
+
+Each email goes out once, and a failed send is never retried. A user who receives nothing asks for a new short code, which invalidates the previous one, and the rate limits bound how often. A retry queue would race that request, add failures and cancellations of its own, and let mail pile up behind the bounded sender while the relay is slow. Only mail that a user cannot ask for again would justify one.
+
+[`internal/core/mailDelivery.go`](./internal/core/mailDelivery.go) owns the sends. A request reserves one of the `SMTP_MAX_CONCURRENT` slots, then hands its email over. The send runs on its own goroutine, so it outlives the request that started it. It roots a trace of its own, linked to that request, so a failed send shows as a fault of its own. On `SIGTERM`, the server waits for the sends in progress, as the README's [Shutting down cleanly](./README.md#shutting-down-cleanly) describes.
+
+### Invitation list
+
+The invitation list collects requests for an invitation in a private Google Sheet, which the [invitation list guide](./scripts/waitlist/README.md) sets up. `PUT /v2/waitlist` takes any session, anonymous included. It records the address and its language, and creates no account, short code or email. Every accepted request answers an empty 202, whether the address is new, already listed or registered, so the answer tells no caller which addresses are known. A listed or registered address changes nothing.
+
+Creating an account removes its address from the list, after the account commits. A failed removal leaves the account standing. [`internal/core/waitlistJoin.go`](./internal/core/waitlistJoin.go) keeps the sheet free of registered accounts, a registration racing a join included.
 
 ### Roles and permissions
 
@@ -201,6 +236,12 @@ Routes check permissions, never roles. The Go middleware (`NewAuthHandler` in [`
 ### Password security
 
 Passwords are hashed with **Argon2id** (RFC 9106), in [`internal/lib/argon2.go`](./internal/lib/argon2.go). A plaintext password enters only through the registration, login and password-change request bodies, and is hashed before it reaches the database. Never log, return or store one anywhere else.
+
+---
+
+## Test helpers for other repositories
+
+Other repositories' integration suites sign callers in through this service. The helpers they share live in [`pkg/js/rest-test`](./pkg/js/rest-test/), published as `@a-novel/service-authentication-rest-test`. Its [README](./pkg/js/rest-test/README.md) documents the `globalSetup` that registers the super-admin, the sign-in helpers and the MailPit reads. This repository's suite imports them too, since `vitest.config.ts` aliases the package to its source. A helper only this suite needs, such as the service-token caller of `caller.ts`, stays beside the tests in [`pkg/js/test/rest/src`](./pkg/js/test/rest/src/).
 
 ---
 

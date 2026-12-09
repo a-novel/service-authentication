@@ -3,7 +3,7 @@
 Identity and session manager for the A-Novel platform.
 
 [![X (formerly Twitter) Follow](https://img.shields.io/twitter/follow/agorastoryverse)](https://twitter.com/agorastoryverse)
-[![Discord](https://img.shields.io/discord/1315240114691248138?logo=discord)](https://discord.gg/rp4Qr8cA)
+[![Fluxer](https://img.shields.io/badge/Fluxer-Agora-blue?logo=fluxer)](https://fluxer.gg/zrf7UIAg)
 
 <hr />
 
@@ -17,23 +17,13 @@ Identity and session manager for the A-Novel platform.
 
 ![Coverage graph](https://codecov.io/gh/a-novel/service-authentication/graphs/sunburst.svg)
 
-## What it does
-
-Authentication owns **user identities** and their **sessions**. An account is an email and a password, hashed with Argon2id. A client trades the credentials for a short-lived access token and a long-lived refresh token, then renews the pair without signing in again. Signing out revokes the refresh token. A caller without an account gets an anonymous access token, which cannot be renewed. Every account carries a role, and each role grants the permissions that services check per route.
-
-Registration, an email change and a password reset each need a single-use **short code**, emailed to the user. A stolen session token alone cannot take over an account.
-
-Each email goes out once, and a failed send is never retried. A user who receives nothing asks for a new short code, which invalidates the previous one, and the rate limits bound how often. A retry queue would race that request, add failures and cancellations of its own, and let mail pile up behind the bounded sender while the relay is slow. Only mail that a user cannot ask for again would justify one.
-
-The service exposes one **public REST API** and holds no signing key. [JSON Keys](https://github.com/a-novel/service-json-keys) signs and verifies every token over its private gRPC API, on a network the two services share. The Go client ships an auth middleware that any service mounts to verify tokens and enforce permissions locally.
-
 ## Deploying
 
-The service runs as published OCI images plus a PostgreSQL database. Accounts live in Postgres, so the REST server scales to many replicas behind a load balancer. Each replica counts rate limits in its own memory, so every replica adds its own budget. The optional invitation list lives in a private Google Sheet.
+The service runs as published OCI images plus a PostgreSQL database. Accounts live in Postgres, so the REST server scales to many replicas behind a load balancer. Each replica counts the standard rate limit in its own memory, so every replica adds its own budget. A [counter store](#configuration) shares the other limits across replicas. The optional invitation list lives in a private Google Sheet.
 
 A running [JSON Keys service](https://github.com/a-novel/service-json-keys) is a hard dependency. Authentication reaches it over its private gRPC port, which carries sensitive key material: keep that link on an unexposed network.
 
-> **OpenTofu modules are the planned canonical deployment path.** Until they land, deploy the images with any container orchestrator: the composition below is the reference for which images to run, how they wire together, and the environment they expect.
+Deploy the images with any container orchestrator. The composition below shows which images to run, how they wire together, and the environment they expect.
 
 | Image                                     | Role                                                                                          |
 | ----------------------------------------- | --------------------------------------------------------------------------------------------- |
@@ -264,10 +254,6 @@ With a counter store, every instance spends one budget per limit, while `REST_RA
 ### Invitation list
 
 Account creation is invitation-only, and the invitation list collects requests for an invitation.
-`PUT /v2/waitlist` takes any session, anonymous included, and creates no account or short code. An
-existing account or a repeated request gets a distinct conflict warning, and no email or row.
-Creating the account removes its address from the list.
-
 The integration stays off until the REST server has both `WAITLIST_URL` and `WAITLIST_SECRET`.
 Maintenance jobs that read the list take the same configuration:
 
@@ -285,8 +271,7 @@ operations. A Google outage blocks neither login nor registration.
 ### Shutting down cleanly
 
 On `SIGTERM`, the server stops accepting requests, drains the open ones, then waits for the emails
-already going out. Each email goes out on its own goroutine, so a send outlives the request that
-started it.
+already going out, since a send outlives the request that started it.
 
 The drain ends `REST_TIMEOUT_SHUTDOWN` after the signal, 25 seconds by default. That outlasts
 `SMTP_TIMEOUT`, 20 seconds, so a send that starts just before the signal still finishes. The server
