@@ -7,172 +7,172 @@ importers:
     configDependencies: {}
     packageManagerDependencies:
       pnpm:
-        specifier: 12.28.0
-        version: 12.28.0
+        specifier: 12.29.0
+        version: 12.29.0
 
 packages:
 
-  '@pnpm/exe.android-arm64@12.28.0':
-    resolution: {integrity: sha512-YGg2VpU/OGotgDmCPBJwIATmwiFJ8WEY1NHgX7dLampNvCbgTTOYV3FY7n39QP+bzcVB9N9yZomtWteKDapacA==}
+  '@pnpm/exe.android-arm64@12.29.0':
+    resolution: {integrity: sha512-ZmPIJSxTwkYLwBTkxkv41jKaNUFL9+0u1rTSrYs+PJo+WJGYQ58LJhMZhaqFWmItcf+yczBevOAVb/FfNPe2Yw==}
     cpu: [arm64]
     os: [android]
 
-  '@pnpm/exe.android-x64@12.28.0':
-    resolution: {integrity: sha512-dg8ljKwZEVs9/y+tuoJY8C5EgzU72x6eRuHVy51H0YUB4txDlsodbUqS6u2Opho+lGhTjMPqGFWYTHQs8SikHg==}
+  '@pnpm/exe.android-x64@12.29.0':
+    resolution: {integrity: sha512-GmerSw4ZcDDwWLBovWyx9G/BW+NqMTa1a0c5shkbga/8ONTlL0zdR0cDeFoP24u2TFq8KehAEmYdyAf8W+BZNA==}
     cpu: [x64]
     os: [android]
 
-  '@pnpm/exe.darwin-arm64@12.28.0':
-    resolution: {integrity: sha512-RjEfVMpuwwKiEImhtoRxooIlRxXtyklzyiIL7Dij/P2bAoj9bV6iyJCP4LjwFpUBFSwLxEKfxkDvONKZENDbxQ==}
+  '@pnpm/exe.darwin-arm64@12.29.0':
+    resolution: {integrity: sha512-TORKHG9GItCv7/14kQ6zZXSn/bygexOmhQGQnGHNVMjOZnIGO//3tgyXFJGYUhsVCst9F3JllzvWfFikxpE9HA==}
     cpu: [arm64]
     os: [darwin]
 
-  '@pnpm/exe.darwin-x64@12.28.0':
-    resolution: {integrity: sha512-bqhVrmTkkD6SBFQVwmyBpavjotb2xHFY3cMJkOXt2E2Q+yluahfIxVlescBBSpUgknl6X/QHeTFskukMDjBUPw==}
+  '@pnpm/exe.darwin-x64@12.29.0':
+    resolution: {integrity: sha512-/zm+wzVr5L3KUXobSRf7o2XKKxwF4wuD+b0XiuvvU2vRvRi8QsBgDr1YBkZekaHzl879Rnmqa1KJOxcriby0eA==}
     cpu: [x64]
     os: [darwin]
 
-  '@pnpm/exe.freebsd-x64@12.28.0':
-    resolution: {integrity: sha512-8vWbm8bqfVUOfRPAXXBPg2dgOSWpv9F4DUhY9USbEMmy2N2NOmM87IuGzdDl4pNtXGg7Icwm6oBtLWE9cC0+0g==}
+  '@pnpm/exe.freebsd-x64@12.29.0':
+    resolution: {integrity: sha512-XhKuxemgNKnVofGv/p0CLD16h6pCxwYmueBYEU4perAa7aGLlMlXb8LiuXozH1rDEg0TdHu1hUSGH38sX/NHsQ==}
     cpu: [x64]
     os: [freebsd]
 
-  '@pnpm/exe.linux-arm64-musl@12.28.0':
-    resolution: {integrity: sha512-uMQ0jc3pUo69gqV5Tl1k8MyImxxPdV+sinicJHRcNDkRG/DDdB1CyN8uV7C2B1zXG+k/qGviWD/d05XRljzzAg==}
+  '@pnpm/exe.linux-arm64-musl@12.29.0':
+    resolution: {integrity: sha512-QLxTQdIv48YhEDVpqjjWPO1DHOalo0mHKf64yxwFpItf0M1oJS9+DdGj2OKB6g65ZIB9RAsImV4rOl66Zm/VqQ==}
     cpu: [arm64]
     os: [linux]
     libc: [musl]
 
-  '@pnpm/exe.linux-arm64@12.28.0':
-    resolution: {integrity: sha512-YFAAb/yB0g2xKskSnBZzL2Vp9FO8vH/VjPCEU+X0tGdcSIeSYC6E69/gtMUO6P0iC3tP1g5zgKw+IKR9VAO1bg==}
+  '@pnpm/exe.linux-arm64@12.29.0':
+    resolution: {integrity: sha512-tejnXtwjwGTI/vmQU5oX5ixkL0EWtLh0Hdi2o+ULaMNxMHMX4nYmV6WXOI4btYxHpC1bz3vx9XhVl4urDg5I3g==}
     cpu: [arm64]
     os: [linux]
     libc: [glibc]
 
-  '@pnpm/exe.linux-loong64@12.28.0':
-    resolution: {integrity: sha512-Fw8RYQhs4ngPIoA5rWpSx0HL3vhLDHa4YOyMLRkA4YMKm0+EAcQ+7J0aywB8kSMCPs5FyBlmZF/DXRPdmgWVRw==}
+  '@pnpm/exe.linux-loong64@12.29.0':
+    resolution: {integrity: sha512-Ygo4BKonDop7DmVHOsR6WAdMQbZRGAGbfKByn1GCdpH6F34rDUnsWgife3T4llhy4eNcDMp7KDgkhs3qve+rfw==}
     cpu: [loong64]
     os: [linux]
     libc: [glibc]
 
-  '@pnpm/exe.linux-ppc64@12.28.0':
-    resolution: {integrity: sha512-P865Vd0X4WRkjlwoUCGeCNRSwV/yknzCV8jRupNzBPkEn22ipWT1Q0fdTzw+wDtHTVWPtLNIW6tPUNMbEWylVQ==}
+  '@pnpm/exe.linux-ppc64@12.29.0':
+    resolution: {integrity: sha512-wVfbR0Tydxj2Fpa/Cc3jQl0slz3FnPhjzuQ36qLgG1fgNLw5T4kfGjjJenXjZuJMXSKDyJM62TlFQ6aBMtoQ9g==}
     cpu: [ppc64]
     os: [linux]
     libc: [glibc]
 
-  '@pnpm/exe.linux-riscv64@12.28.0':
-    resolution: {integrity: sha512-Vyk9kfvKBMcx8Iik4YlcWBUwous4GkkfuiQWCqQZowCdenshB0Ih/ldd4By30SnO1aXUYbIC+4tpXj7kpAdHog==}
+  '@pnpm/exe.linux-riscv64@12.29.0':
+    resolution: {integrity: sha512-NSR1TLEBufeEyMay1wJFJHcYEcUUxsmN9rtItggiXRKRf2bVI5OxEL7K+QG2PCY7vPc5Nie6Rg6AsHlw9wExnQ==}
     cpu: [riscv64]
     os: [linux]
     libc: [glibc]
 
-  '@pnpm/exe.linux-s390x@12.28.0':
-    resolution: {integrity: sha512-AedJmqZwM0ZJgz2X9AM00Gz/9wVSyCpClEGVKiO/w0FOrpT67SEQjViDOVA9Q/WGsKAnecVfVgyfgvTbmRBisw==}
+  '@pnpm/exe.linux-s390x@12.29.0':
+    resolution: {integrity: sha512-w6q9l2BTxBw1GlhYFHES8bxD8PvAFMb9EUH9ZlTkl39jowuKsOhW1buvLCGbj1U8V1mpHQ3hARG10OnxIu4n6g==}
     cpu: [s390x]
     os: [linux]
     libc: [glibc]
 
-  '@pnpm/exe.linux-x64-musl@12.28.0':
-    resolution: {integrity: sha512-jo5Gg5DvgMuV8oZ+aViLZ0CSJjeYx+jqZPVste3+Tf82YD72QTYHQHIDNQpdHwEws6d9Y2GZRVO15+233JI0JQ==}
+  '@pnpm/exe.linux-x64-musl@12.29.0':
+    resolution: {integrity: sha512-zUBAx9QItglXuR1ds6BYCNi/K+jYzIshfOUZca8wrbarVv9l6dsck7YDTV5Lu/I5slG5+N83wo7txij9azzdnQ==}
     cpu: [x64]
     os: [linux]
     libc: [musl]
 
-  '@pnpm/exe.linux-x64@12.28.0':
-    resolution: {integrity: sha512-hzT0UVCGIcvN+1/kCLLmBXV0OU8xAtW7wCGEZYr+KHiotWBUIvxtLLxeuZ+lQ1RBdBxkeFn1DYSxRIR3B/PrJg==}
+  '@pnpm/exe.linux-x64@12.29.0':
+    resolution: {integrity: sha512-mDruKCmsGUqjfdPn8UuE8f/AyzOnM4jOOcV+biMlUwTZ2JnmZJ2z0Jn0aszNxaMiBR7np8qKvUq+hp+zHYbTQQ==}
     cpu: [x64]
     os: [linux]
     libc: [glibc]
 
-  '@pnpm/exe.netbsd-x64@12.28.0':
-    resolution: {integrity: sha512-W9UBoKVIA+2FlepxNkrk4ycQSo24N91VgLgp0fbblYPASXr0BBRp0gMKhEt3VW37yfAHMfq0KvS0dcrxpXj7kw==}
+  '@pnpm/exe.netbsd-x64@12.29.0':
+    resolution: {integrity: sha512-kDApgDB2yTTGVbF8JvjdKA+hBSMLrJHImYhRoHoIgvGJw5AZ5SyVImXV3ulZxncYnUTF6390UfO5DG9Yp7seCg==}
     cpu: [x64]
     os: [netbsd]
 
-  '@pnpm/exe.win32-arm64@12.28.0':
-    resolution: {integrity: sha512-HwQvaCN0fo3rr48CVIVKgVf43AOUzvh2xh+FrpBBMBziphLxbhilGBrUvUPQgONCf5kkjxONe3cl5rMY1dz20g==}
+  '@pnpm/exe.win32-arm64@12.29.0':
+    resolution: {integrity: sha512-R5Hdr1GMPRQX6gkpYEjkkLZWCJobRKu0hfmQ+F3Fk9wlc3WXBRXYlr9w7eE7/QCAIUOIyO/UW9p8hhlzYOXiHg==}
     cpu: [arm64]
     os: [win32]
 
-  '@pnpm/exe.win32-x64@12.28.0':
-    resolution: {integrity: sha512-JT4sRqf2wGGDoV7Fsnl3a7Oj4h76GIYTKFaRr0x/seikXAkc8S+wUI1OoXQLs+pps0kGiaU9/FUMRO3QrWFP3w==}
+  '@pnpm/exe.win32-x64@12.29.0':
+    resolution: {integrity: sha512-5tZodpAuQ2IDOP3sCDBJwjeq9C0y0vycMOoAUdQzX1urqIcusSRaDy4rwooBLyXZPDbN/0z71kqLTgLfJ9k0MQ==}
     cpu: [x64]
     os: [win32]
 
-  pnpm@12.28.0:
-    resolution: {integrity: sha512-Hb5zvDuXWpKAPLWLXmXnYawi5gmQ5rxbXYm3PfYW7sdKruX4MpDd1ij+wpiP6Gn7+4gRf2iiyGxdElvatzITaQ==}
+  pnpm@12.29.0:
+    resolution: {integrity: sha512-3q6a4pKKUXx0tiL0aCmoYSZcAk2KJvCQDVUaiU8CaVG4w6i/oJzM2hUtNUra4p/eozZn9nrWsZwHlFClI5oocQ==}
     engines: {node: '>=18'}
     hasBin: true
 
 snapshots:
 
-  '@pnpm/exe.android-arm64@12.28.0':
+  '@pnpm/exe.android-arm64@12.29.0':
     optional: true
 
-  '@pnpm/exe.android-x64@12.28.0':
+  '@pnpm/exe.android-x64@12.29.0':
     optional: true
 
-  '@pnpm/exe.darwin-arm64@12.28.0':
+  '@pnpm/exe.darwin-arm64@12.29.0':
     optional: true
 
-  '@pnpm/exe.darwin-x64@12.28.0':
+  '@pnpm/exe.darwin-x64@12.29.0':
     optional: true
 
-  '@pnpm/exe.freebsd-x64@12.28.0':
+  '@pnpm/exe.freebsd-x64@12.29.0':
     optional: true
 
-  '@pnpm/exe.linux-arm64-musl@12.28.0':
+  '@pnpm/exe.linux-arm64-musl@12.29.0':
     optional: true
 
-  '@pnpm/exe.linux-arm64@12.28.0':
+  '@pnpm/exe.linux-arm64@12.29.0':
     optional: true
 
-  '@pnpm/exe.linux-loong64@12.28.0':
+  '@pnpm/exe.linux-loong64@12.29.0':
     optional: true
 
-  '@pnpm/exe.linux-ppc64@12.28.0':
+  '@pnpm/exe.linux-ppc64@12.29.0':
     optional: true
 
-  '@pnpm/exe.linux-riscv64@12.28.0':
+  '@pnpm/exe.linux-riscv64@12.29.0':
     optional: true
 
-  '@pnpm/exe.linux-s390x@12.28.0':
+  '@pnpm/exe.linux-s390x@12.29.0':
     optional: true
 
-  '@pnpm/exe.linux-x64-musl@12.28.0':
+  '@pnpm/exe.linux-x64-musl@12.29.0':
     optional: true
 
-  '@pnpm/exe.linux-x64@12.28.0':
+  '@pnpm/exe.linux-x64@12.29.0':
     optional: true
 
-  '@pnpm/exe.netbsd-x64@12.28.0':
+  '@pnpm/exe.netbsd-x64@12.29.0':
     optional: true
 
-  '@pnpm/exe.win32-arm64@12.28.0':
+  '@pnpm/exe.win32-arm64@12.29.0':
     optional: true
 
-  '@pnpm/exe.win32-x64@12.28.0':
+  '@pnpm/exe.win32-x64@12.29.0':
     optional: true
 
-  pnpm@12.28.0:
+  pnpm@12.29.0:
     optionalDependencies:
-      '@pnpm/exe.android-arm64': 12.28.0
-      '@pnpm/exe.android-x64': 12.28.0
-      '@pnpm/exe.darwin-arm64': 12.28.0
-      '@pnpm/exe.darwin-x64': 12.28.0
-      '@pnpm/exe.freebsd-x64': 12.28.0
-      '@pnpm/exe.linux-arm64': 12.28.0
-      '@pnpm/exe.linux-arm64-musl': 12.28.0
-      '@pnpm/exe.linux-loong64': 12.28.0
-      '@pnpm/exe.linux-ppc64': 12.28.0
-      '@pnpm/exe.linux-riscv64': 12.28.0
-      '@pnpm/exe.linux-s390x': 12.28.0
-      '@pnpm/exe.linux-x64': 12.28.0
-      '@pnpm/exe.linux-x64-musl': 12.28.0
-      '@pnpm/exe.netbsd-x64': 12.28.0
-      '@pnpm/exe.win32-arm64': 12.28.0
-      '@pnpm/exe.win32-x64': 12.28.0
+      '@pnpm/exe.android-arm64': 12.29.0
+      '@pnpm/exe.android-x64': 12.29.0
+      '@pnpm/exe.darwin-arm64': 12.29.0
+      '@pnpm/exe.darwin-x64': 12.29.0
+      '@pnpm/exe.freebsd-x64': 12.29.0
+      '@pnpm/exe.linux-arm64': 12.29.0
+      '@pnpm/exe.linux-arm64-musl': 12.29.0
+      '@pnpm/exe.linux-loong64': 12.29.0
+      '@pnpm/exe.linux-ppc64': 12.29.0
+      '@pnpm/exe.linux-riscv64': 12.29.0
+      '@pnpm/exe.linux-s390x': 12.29.0
+      '@pnpm/exe.linux-x64': 12.29.0
+      '@pnpm/exe.linux-x64-musl': 12.29.0
+      '@pnpm/exe.netbsd-x64': 12.29.0
+      '@pnpm/exe.win32-arm64': 12.29.0
+      '@pnpm/exe.win32-x64': 12.29.0
 
 ---
 lockfileVersion: '9.0'
@@ -248,7 +248,7 @@ importers:
         version: 2.17.0(@grafana/faro-web-sdk@2.16.0)(@grafana/faro-web-tracing@2.16.0)(zod@4.6.7)
       '@a-novel-kit/nodelib-config':
         specifier: ^2.13.0
-        version: 2.17.0(215b7153197496e4787b4dd8c1deefaa)
+        version: 2.17.0(cf46fc20aec5ba91b4b4640d8bab0061)
       '@a-novel-kit/nodelib-test':
         specifier: ^2.0.0
         version: 2.17.0(@a-novel-kit/nodelib-browser@2.17.0(@grafana/faro-web-sdk@2.16.0)(@grafana/faro-web-tracing@2.16.0)(zod@4.6.7))(jsdom@31.0.1)(playwright@1.65.2)
@@ -263,10 +263,10 @@ importers:
         version: 10.0.1(eslint@10.16.0(jiti@2.7.0))
       '@redocly/cli':
         specifier: ^2.14.5
-        version: 2.88.0
+        version: 2.89.0
       '@trivago/prettier-plugin-sort-imports':
         specifier: ^6.0.2
-        version: 6.1.0(prettier-plugin-svelte@4.2.0(prettier@3.10.2)(svelte@5.60.2(@typescript-eslint/types@8.75.0)))(prettier@3.10.2)(svelte@5.60.2(@typescript-eslint/types@8.75.0))
+        version: 6.1.2(prettier-plugin-svelte@4.2.0(prettier@3.10.2)(svelte@5.60.2(@typescript-eslint/types@8.75.0)))(prettier@3.10.2)(svelte@5.60.2(@typescript-eslint/types@8.75.0))
       '@types/node':
         specifier: ^26.0.0
         version: 26.6.11
@@ -305,7 +305,7 @@ importers:
         version: 5.4.1(svgo@4.1.0)(typescript@6.0.3)
       nodemailer:
         specifier: ^10.0.0
-        version: 10.6.5
+        version: 10.6.6
       prettier:
         specifier: ^3.7.4
         version: 3.10.2
@@ -1171,9 +1171,9 @@ packages:
   '@polka/url@1.0.0-next.29':
     resolution: {integrity: sha512-wwQAWhWSuHaag8c4q/KN/vCoeOJYshAIvMQwD4GpSb3OiZklFfvAgmj0VCBBImRpuF/aFgIRzllXlVX93Jevww==}
 
-  '@redocly/cli@2.88.0':
-    resolution: {integrity: sha512-Rto7RP7xsSkF9sYgnk8guexZ0e+nhKv9nwe04t4mIffQkxz9Dv4X1fgxwdk4FGTdassBrD2Hr+aFHvor74YfFg==}
-    engines: {node: '>=22.12.0 || >=20.19.0 <21.0.0', npm: '>=10'}
+  '@redocly/cli@2.89.0':
+    resolution: {integrity: sha512-d8JzgssGgEisa+BXe0gTy0L34bthf8Ijpdhn0JPZoCuAP+sw1M0wFL/ErgxqkVXnSOfGgJGo3uHkUEZ0Jg1C7w==}
+    engines: {node: '>=22.13.0', npm: '>=10'}
     hasBin: true
 
   '@rolldown/binding-android-arm-eabi@1.4.0':
@@ -1437,14 +1437,14 @@ packages:
   '@swc/types@0.1.28':
     resolution: {integrity: sha512-V6Mnml8v09QALx6K0elJ7o9K/MkVDtW3t6L+7Ou/JcWtb3xwId2AH4FeOceySd2JaO87IMw4+6vSZxLm34LPbw==}
 
-  '@trivago/prettier-plugin-sort-imports@6.1.0':
-    resolution: {integrity: sha512-UYsX13EZmw8vdDqJRwTkrgRdmVnCZh9M4EXqeaUV26a3/1fViCFxnf5v5+xJJNkXTPX630S7fkH3XxbsRxKOrQ==}
+  '@trivago/prettier-plugin-sort-imports@6.1.2':
+    resolution: {integrity: sha512-655qf8TVMu+KqTYMnw0b+2pDZ4oXDYeyOTvLy5XZjqd7drLb9KgYG/Dcy1+lrMvfvjSEQazakMvP8HN0bznUvA==}
     engines: {node: '>= 20'}
     peerDependencies:
       '@vue/compiler-sfc': 3.x
       prettier: 2.x - 3.x
       prettier-plugin-ember-template-tag: '>= 2.0.0'
-      prettier-plugin-svelte: 3.x
+      prettier-plugin-svelte: 3.x || 4.x
       svelte: '>=5.46.4'
     peerDependenciesMeta:
       '@vue/compiler-sfc':
@@ -2666,8 +2666,8 @@ packages:
     resolution: {integrity: sha512-jVe6Z61gPcPjCElPZ6j8llB3wnqGcuQzefim1ERsqIakxnEy5JlzV7XKdO1KmacRG5TKwPc4vJTgSRQ0LfkbFw==}
     engines: {node: '>=8'}
 
-  nodemailer@10.6.5:
-    resolution: {integrity: sha512-1ddDjFAIlMzUZv8U3Sfi8ajJetrJP1GBTDM2b6V6Kz9ootDcuuh/2hH5k59s3W27r6/egwAEU3i8ob9doNiE/g==}
+  nodemailer@10.6.6:
+    resolution: {integrity: sha512-ExGtgSByaI7csV6iLLlyFGMRo8c9xvVR+p8zvnguI4/ndjIHpAiSlA3mK7G6GGzl6IkCUvdt2ibUnf4SBDOHoA==}
     engines: {node: '>=20.0.0'}
 
   nopt@10.0.1:
@@ -3499,7 +3499,7 @@ snapshots:
       '@grafana/faro-web-tracing': 2.16.0
       zod: 4.6.7
 
-  '@a-novel-kit/nodelib-config@2.17.0(215b7153197496e4787b4dd8c1deefaa)':
+  '@a-novel-kit/nodelib-config@2.17.0(cf46fc20aec5ba91b4b4640d8bab0061)':
     dependencies:
       '@eslint/compat': 2.1.1(eslint@10.16.0(jiti@2.7.0))
       '@eslint/config-helpers': 0.7.0
@@ -3508,7 +3508,7 @@ snapshots:
       '@storybook/addon-vitest': 11.0.2(@vitest/browser-playwright@5.1.2)(@vitest/browser@5.1.2)(react@19.3.1)(storybook@11.0.2(prettier@3.10.2)(react@19.3.1))(vitest@5.1.2)
       '@sveltejs/adapter-node': 6.0.6(@sveltejs/kit@3.5.0(@opentelemetry/api@1.10.0)(@sveltejs/vite-plugin-svelte@7.3.3(svelte@5.60.2(@typescript-eslint/types@8.75.0))(vite@8.4.2(@types/node@26.6.11)(esbuild@0.28.2)(jiti@2.7.0)(yaml@2.9.1)))(svelte@5.60.2(@typescript-eslint/types@8.75.0))(typescript@6.0.3)(vite@8.4.2(@types/node@26.6.11)(esbuild@0.28.2)(jiti@2.7.0)(yaml@2.9.1)))(vite@8.4.2(@types/node@26.6.11)(esbuild@0.28.2)(jiti@2.7.0)(yaml@2.9.1))
       '@sveltejs/kit': 3.5.0(@opentelemetry/api@1.10.0)(@sveltejs/vite-plugin-svelte@7.3.3(svelte@5.60.2(@typescript-eslint/types@8.75.0))(vite@8.4.2(@types/node@26.6.11)(esbuild@0.28.2)(jiti@2.7.0)(yaml@2.9.1)))(svelte@5.60.2(@typescript-eslint/types@8.75.0))(typescript@6.0.3)(vite@8.4.2(@types/node@26.6.11)(esbuild@0.28.2)(jiti@2.7.0)(yaml@2.9.1))
-      '@trivago/prettier-plugin-sort-imports': 6.1.0(prettier-plugin-svelte@4.2.0(prettier@3.10.2)(svelte@5.60.2(@typescript-eslint/types@8.75.0)))(prettier@3.10.2)(svelte@5.60.2(@typescript-eslint/types@8.75.0))
+      '@trivago/prettier-plugin-sort-imports': 6.1.2(prettier-plugin-svelte@4.2.0(prettier@3.10.2)(svelte@5.60.2(@typescript-eslint/types@8.75.0)))(prettier@3.10.2)(svelte@5.60.2(@typescript-eslint/types@8.75.0))
       '@types/node': 26.6.11
       '@vitest/browser-playwright': 5.1.2(playwright@1.65.2)(vite@8.4.2(@types/node@26.6.11)(esbuild@0.28.2)(jiti@2.7.0)(yaml@2.9.1))(vitest@5.1.2)
       eslint: 10.16.0(jiti@2.7.0)
@@ -4111,7 +4111,7 @@ snapshots:
 
   '@polka/url@1.0.0-next.29': {}
 
-  '@redocly/cli@2.88.0': {}
+  '@redocly/cli@2.89.0': {}
 
   '@rolldown/binding-android-arm-eabi@1.4.0':
     optional: true
@@ -4284,7 +4284,7 @@ snapshots:
     dependencies:
       '@swc/counter': 0.1.3
 
-  '@trivago/prettier-plugin-sort-imports@6.1.0(prettier-plugin-svelte@4.2.0(prettier@3.10.2)(svelte@5.60.2(@typescript-eslint/types@8.75.0)))(prettier@3.10.2)(svelte@5.60.2(@typescript-eslint/types@8.75.0))':
+  '@trivago/prettier-plugin-sort-imports@6.1.2(prettier-plugin-svelte@4.2.0(prettier@3.10.2)(svelte@5.60.2(@typescript-eslint/types@8.75.0)))(prettier@3.10.2)(svelte@5.60.2(@typescript-eslint/types@8.75.0))':
     dependencies:
       '@babel/generator': 7.29.17
       '@babel/parser': 7.29.17
@@ -5946,7 +5946,7 @@ snapshots:
       '@types/pegjs': 0.10.6
       big-integer: 1.6.52
 
-  nodemailer@10.6.5: {}
+  nodemailer@10.6.6: {}
 
   nopt@10.0.1:
     dependencies:
