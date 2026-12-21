@@ -31,8 +31,8 @@ RUN for config in database database.builder; do \
             echo "$lock is out of date: run apko lock on $config.apko.yaml" >&2; exit 1; \
         fi; \
     done
-ARG PGBACKREST_VERSION=2.60.1
-ARG PGBACKREST_SHA256=c6d8190fee982f0febdd2ca5ca112f83b4b0905ef9949e9cf64a46a6cc138026
+ARG PGBACKREST_VERSION=2.60.2
+ARG PGBACKREST_SHA256=eef41e7fdafb9259fcbc5ffe7353933b25fbf8ddcafff5ad6ad8d5d1281b3857
 RUN curl -fsSL --retry 5 --retry-all-errors -o /pgbackrest.tar.gz \
         "https://github.com/pgbackrest/pgbackrest/releases/download/release/${PGBACKREST_VERSION}/pgbackrest-${PGBACKREST_VERSION}.tar.gz" \
     && echo "${PGBACKREST_SHA256}  /pgbackrest.tar.gz" | sha256sum -c -
