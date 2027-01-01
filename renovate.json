@@ -1,4 +1,15 @@
 {
   "$schema": "https://docs.renovatebot.com/renovate-schema.json",
-  "extends": ["github>a-novel-kit/workflows//renovate/service#v1.87.2"]
+  "extends": ["github>a-novel-kit/workflows//renovate/service#v1.87.2"],
+  "packageRules": [
+    {
+      "description": "A lockfile refresh can change the HTML that MJML renders even when its own version stays pinned.",
+      "matchManagers": ["npm"],
+      "matchUpdateTypes": ["lockFileMaintenance"],
+      "postUpgradeTasks": {
+        "commands": ["pnpm format:js", "pnpm generate:mjml"],
+        "executionMode": "branch"
+      }
+    }
+  ]
 }

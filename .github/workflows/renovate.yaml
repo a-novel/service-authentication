@@ -27,7 +27,8 @@ jobs:
               "^rm -rf internal/handlers/protogen$",
               "^go get -modfile=[a-z-]+\\.mod -tool [a-z0-9./-]+$",
               "^go tool -modfile=[a-z-]+\\.mod [a-z./ -]+$",
-              "^pnpm format:js$"
+              "^pnpm format:js$",
+              "^pnpm generate:mjml$"
             ]
           github_token: ${{ secrets.GITHUB_TOKEN }}
           app_private_key: ${{ secrets.DEPENDENCY_BOT_PRIVATE_KEY }}
